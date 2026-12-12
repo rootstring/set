@@ -37,7 +37,10 @@ jobs:
       - uses: ./.github/actions/setup-node
 
       # `high` only: the app is static and ships no server, so request-handling advisories do not
-      # apply.
+      # apply. `pnpm.auditConfig.ignoreCves` in package.json lists the advisories ignored on that
+      # basis:
+      #   CVE-2026-128120 (GHSA-3r8g-jcqq-3p5j): SvelteKit remote-functions `form` DoS. Server-only,
+      #   the app uses no remote functions, and the fix needs SvelteKit 3 (Vite 8).
       - name: Audit (gate)
         run: pnpm audit --audit-level=high
 
